@@ -1,0 +1,52 @@
+# Problema 4: Videoteca digital
+# Criterios para seleccionar los títulos
+CALIFICACION_MINIMA = 8.0
+ANIO_LIMITE = 2020
+
+# Matriz con la información de los títulos
+videoteca = [
+    ["Interestelar", 2014, 8.7, "Ciencia ficción"],
+    ["Dune: Parte Dos", 2024, 8.5, "Ciencia ficción"],
+    ["Encanto", 2021, 7.2, "Animación"],
+    ["Oppenheimer", 2023, 8.3, "Drama"],
+    ["Spider-Man: No Way Home", 2021, 8.2, "Acción"],
+    ["Joker", 2019, 8.4, "Drama"],
+    ["Soul", 2020, 8.0, "Animación"],
+    ["Avatar: El camino del agua", 2022, 7.6, "Ciencia ficción"]
+]
+
+
+# Función para contar los títulos que cumplen los criterios
+def contar_titulos(matriz, calificacion_minima, anio_limite):
+    contador = 0
+
+    for titulo in matriz:
+        nombre = titulo[0]
+        anio = titulo[1]
+        calificacion = titulo[2]
+        genero = titulo[3]
+
+        if calificacion >= calificacion_minima and anio >= anio_limite:
+            contador += 1
+
+    return contador
+
+
+# Función principal
+def main():
+    total = contar_titulos(
+        videoteca,
+        CALIFICACION_MINIMA,
+        ANIO_LIMITE
+    )
+
+    print("REPORTE DE LA VIDEOTECA")
+    print("-----------------------")
+    print("Calificación mínima:", CALIFICACION_MINIMA)
+    print("Año límite:", ANIO_LIMITE)
+    print("Total de títulos que cumplen ambos criterios:", total)
+
+
+# Ejecución del programa
+if __name__ == "__main__":
+    main()
